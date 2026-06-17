@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El verbo TO BE — Tu carta de presentación · English Basics A0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Nunito:wght@400;600;700;800&family=DM+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ocean:#0E5C63;--ocean-deep:#0A464C;--coral:#FF7A59;--coral-deep:#E85C3A;
+    --gold:#F2B705;--mint:#E6F2F0;--paper:#FFF9F0;--ink:#14323B;--ink-soft:#4A6670;
+    --ok:#2E8B57;--bad:#D7472F;--line:rgba(20,50,59,.12);
+    --shadow:0 10px 30px -12px rgba(14,92,99,.45);--r:18px;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;padding:0}
+  body{font-family:'Nunito',system-ui,sans-serif;color:var(--ink);
+    background:radial-gradient(1200px 500px at 80% -10%, rgba(242,183,5,.18), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(255,122,89,.16), transparent 55%),var(--paper);
+    min-height:100vh;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:840px;margin:0 auto;padding:18px 16px 64px}
+
+  /* ---------- accessibility: focus ---------- */
+  :focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  .skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--ocean);padding:8px 14px;border-radius:10px;font-weight:800;z-index:50}
+  .skip:focus{left:16px}
+
+  button{font-family:inherit}
+  .topbar{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--ocean);font-size:15px}
+  .brand .dot{width:30px;height:30px;border-radius:9px;background:linear-gradient(135deg,var(--ocean),var(--coral));display:grid;place-items:center;color:#fff;font-family:'Fraunces',serif;font-weight:700;box-shadow:var(--shadow)}
+  .spacer{flex:1}
+  .sound-btn{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:7px 12px;font-family:inherit;font-weight:700;color:var(--ocean);cursor:pointer;display:flex;align-items:center;gap:7px;font-size:13px}
+  .sound-btn:hover{border-color:var(--ocean)}
+  .progress{display:flex;gap:6px;align-items:center;margin-bottom:18px;flex-wrap:wrap}
+  .pstep{flex:1;min-width:14px;height:10px;border-radius:6px;background:var(--mint);border:1.5px solid var(--line);transition:.4s}
+  .pstep.done{background:linear-gradient(90deg,var(--ocean),#2a8f8f);border-color:transparent}
+  .pstep.current{background:var(--gold);border-color:transparent;box-shadow:0 0 0 3px rgba(242,183,5,.25)}
+  .card{background:#fff;border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:26px 24px;position:relative;overflow:hidden;animation:rise .45s cubic-bezier(.2,.8,.2,1);}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .eyebrow{font-family:'DM Mono',monospace;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--coral-deep);font-weight:500;margin:0 0 6px}
+  h1{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(26px,5vw,40px);line-height:1.05;margin:0 0 12px;color:var(--ink)}
+  h2{font-family:'Fraunces',serif;font-weight:600;font-size:clamp(21px,3.6vw,28px);margin:0 0 10px;color:var(--ink)}
+  h3{font-family:'Fraunces',serif;font-weight:600;font-size:19px;margin:0 0 8px;color:var(--ocean)}
+  p.lead{font-size:16px;color:var(--ink-soft);line-height:1.55;margin:0 0 14px}
+  .muted{color:var(--ink-soft)}
+  .be{font-family:'DM Mono',monospace;font-weight:500;background:var(--mint);color:var(--ocean);border-radius:7px;padding:2px 8px;border:1px solid rgba(14,92,99,.18)}
+  .tgt{font-weight:800;color:var(--ocean)}
+  .btn{font-family:inherit;font-weight:800;border:none;border-radius:13px;padding:13px 22px;font-size:15px;cursor:pointer;transition:.15s;display:inline-flex;align-items:center;gap:8px}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--coral);color:#fff;box-shadow:0 8px 18px -8px rgba(232,92,58,.8)}
+  .btn-primary:hover{background:var(--coral-deep)}
+  .btn-ghost{background:#fff;color:var(--ocean);border:1.5px solid var(--line)}
+  .btn-ghost:hover{border-color:var(--ocean)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+  .nav{display:flex;justify-content:space-between;gap:10px;margin-top:22px;align-items:center}
+  .actstep{margin-top:18px;padding-top:6px;animation:rise .35s ease}
+  .actstep:first-child{margin-top:8px}
+  .next-act{margin-top:16px}
+  .model{display:flex;align-items:center;gap:14px;background:var(--mint);border:1px dashed rgba(14,92,99,.3);border-radius:14px;padding:14px 16px;margin:14px 0}
+  .model .en{font-size:18px;font-weight:700;color:var(--ink)}
+  .model .es{font-size:13px;color:var(--ink-soft)}
+  .play{flex:none;width:46px;height:46px;border-radius:50%;border:none;background:var(--ocean);color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);transition:.15s}
+  .play:hover{background:var(--ocean-deep);transform:scale(1.05)}
+  .play.speaking{animation:pulse 1s infinite}
+  @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(14,92,99,.4)}50%{box-shadow:0 0 0 8px rgba(14,92,99,0)}}
+  .ex-list{margin:8px 0 6px;padding-left:0;list-style:none}
+  .ex-list li{background:#fff;border:1px solid var(--line);border-radius:10px;padding:9px 13px;margin-bottom:7px;font-weight:700;display:flex;align-items:center;gap:8px}
+  .ex-list li .es{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:600}
+  .ex-list li .txt{flex:1}
+  .pico{flex:none;width:32px;height:32px;border-radius:50%;border:none;background:var(--mint);color:var(--ocean);cursor:pointer;font-size:13px}
+  .pico:hover{background:var(--ocean);color:#fff}
+  .qbox{background:var(--mint);border-radius:12px;padding:14px 16px;margin:12px 0}
+  .qbox b{color:var(--ocean)}
+  .sent{font-size:19px;line-height:2.3;font-weight:700;color:var(--ink)}
+  .opts{display:inline-flex;gap:6px;margin:0 4px;vertical-align:middle}
+  .chip{font-family:'DM Mono',monospace;font-weight:500;border:1.5px solid var(--line);background:#fff;color:var(--ocean);border-radius:9px;padding:6px 12px;cursor:pointer;font-size:15px;transition:all .25s ease}
+  .chip:hover{border-color:var(--ocean)}
+  .chip.sel{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+  .chip.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .chip.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .deck{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:13px;margin:8px 0 4px}
+  .flip{perspective:900px;height:120px;cursor:pointer;background:none;border:none;padding:0}
+  .flip-in{position:relative;width:100%;height:100%;transition:transform .5s;transform-style:preserve-3d}
+  .flip.flipped .flip-in{transform:rotateY(180deg)}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:14px;display:grid;place-items:center;text-align:center;padding:8px;box-shadow:var(--shadow)}
+  .front{background:linear-gradient(135deg,var(--ocean),#1d7d80);color:#fff}
+  .front .subj{font-family:'Fraunces',serif;font-size:28px;font-weight:600}
+  .back{background:#fff;border:1.5px solid var(--line);transform:rotateY(180deg);flex-direction:column}
+  .back .form{font-family:'DM Mono',monospace;font-size:24px;color:var(--coral-deep);font-weight:500}
+  .back .ex{font-size:11.5px;color:var(--ink-soft);margin-top:6px}
+  .hint-mini{font-size:13px;color:var(--ink-soft);margin:6px 0 0}
+  .match{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:8px}
+  .col-title{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .mitem{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:12px 13px;margin-bottom:9px;cursor:pointer;font-weight:700;font-size:15px;color:var(--ink);font-family:inherit;transition:all .25s ease}
+  .mitem:hover{border-color:var(--ocean)}
+  .mitem.active{border-color:var(--coral);box-shadow:0 0 0 3px rgba(255,122,89,.18)}
+  .mitem.justmatched{box-shadow:0 0 0 3px rgba(46,139,87,.25)}
+  .mitem.matched{background:var(--mint);border-color:var(--ok);color:var(--ocean);cursor:default}
+  .mitem.shake{animation:shake .35s}
+  @keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+  .bank,.answer{display:flex;flex-wrap:wrap;gap:9px;min-height:56px;border-radius:13px;padding:12px;align-items:center;transition:all .3s ease}
+  .answer{background:var(--mint);border:2px dashed rgba(14,92,99,.35)}
+  .answer.empty::before{content:"Toca, arrastra o usa Enter para añadir palabras aquí…";color:var(--ink-soft);font-weight:600;font-size:14px}
+  .bank{background:#fff;border:1.5px solid var(--line);margin-top:10px}
+  .tile{background:#fff;border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;font-weight:800;font-size:16px;cursor:grab;user-select:none;touch-action:none;color:var(--ink);font-family:inherit;transition:all .3s ease}
+  .tile:hover{border-color:var(--ocean)}
+  .tile.in-answer{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+  .tile.dragging{opacity:.4}
+  .drag-ghost{position:fixed;z-index:999;pointer-events:none;background:var(--ocean);color:#fff;border-radius:10px;padding:9px 14px;font-weight:800;font-size:16px;box-shadow:var(--shadow)}
+  .buckets{display:grid;gap:12px;margin-top:14px}
+  .bucket{border:2px dashed rgba(14,92,59,.3);border-radius:14px;padding:10px;min-height:120px;background:#fff;transition:all .3s ease}
+  .bucket.over{border-color:var(--coral);background:#fff4ef}
+  .bucket h4{margin:0 0 8px;text-align:center;font-family:'DM Mono',monospace;color:var(--coral-deep);font-size:18px}
+  .pool{display:flex;flex-wrap:wrap;gap:9px;margin-top:12px;justify-content:center}
+  .scard{background:#fff;border:1.5px solid var(--line);border-radius:11px;padding:9px 13px;font-weight:700;cursor:grab;touch-action:none;font-size:14px;max-width:260px;text-align:left;color:var(--ink);font-family:inherit;transition:all .3s ease}
+  .scard:hover{border-color:var(--ocean)}
+  .scard.placed{background:var(--mint);border-color:var(--ok);cursor:default}
+  .mc{border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:12px;background:#fff}
+  .mc-q{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-weight:800;font-size:16px}
+  .mc-q .es{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:600}
+  .mc-opts{display:flex;flex-wrap:wrap;gap:9px}
+  .lopt{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:11px 16px;font-weight:800;font-size:15px;cursor:pointer;font-family:inherit;color:var(--ink);transition:all .25s ease}
+  .lopt:hover{border-color:var(--ocean)}
+  .lopt.sel{background:var(--ocean);color:#fff;border-color:var(--ocean)}
+  .lopt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+  .lopt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+  .lopt.sol{outline:3px solid var(--ok);outline-offset:1px}
+  .big-play{width:74px;height:74px;border-radius:50%;border:none;background:linear-gradient(135deg,var(--coral),var(--gold));color:#fff;cursor:pointer;display:grid;place-items:center;box-shadow:var(--shadow);transition:.15s}
+  .big-play:hover{transform:scale(1.05)}
+  .scene{display:flex;gap:14px;align-items:flex-start;margin:8px 0 16px}
+  .avatar{flex:none;width:54px;height:54px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--coral));display:grid;place-items:center;font-size:26px;box-shadow:var(--shadow)}
+  .bubble{background:var(--mint);border-radius:4px 16px 16px 16px;padding:13px 16px;font-size:17px;font-weight:700;position:relative;flex:1}
+  .bubble .es{display:block;font-size:12.5px;color:var(--ink-soft);font-weight:600;margin-top:4px}
+  .choices{display:flex;flex-direction:column;gap:10px}
+  .choice{text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:14px 16px;font-weight:800;font-size:16px;cursor:pointer;font-family:inherit;color:var(--ink);transition:all .2s ease}
+  .choice:hover{border-color:var(--ocean);transform:translateX(3px)}
+  .err-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:11px;background:#fff}
+  .err-sent{font-size:17px;font-weight:700;flex:1;min-width:180px}
+  .err-input{font-family:'DM Mono',monospace;font-size:15px;border:1.5px solid var(--line);border-radius:9px;padding:9px 10px;width:130px;font-weight:500;color:var(--ocean)}
+  .err-input:focus{outline:none;border-color:var(--ocean)}
+  .err-input.right{border-color:var(--ok);background:#eafaf0}
+  .err-input.wrong{border-color:var(--bad);background:#fdeeeb}
+  .reading{background:var(--mint);border-left:5px solid var(--ocean);border-radius:10px;padding:16px 18px;font-size:16px;line-height:1.85;margin:10px 0 18px;font-weight:600}
+  .fb{margin-top:16px;border-radius:13px;padding:12px 16px;font-weight:700;display:none;align-items:center;gap:10px}
+  .fb.show{display:flex;animation:rise .3s}
+  .fb.good{background:#eafaf0;color:var(--ok);border:1px solid rgba(46,139,87,.3)}
+  .fb.bad{background:#fdeeeb;color:var(--bad);border:1px solid rgba(215,71,47,.3)}
+  .exam-part{border-top:1px solid var(--line);padding-top:18px;margin-top:20px}
+  .exam-part:first-of-type{border-top:none;margin-top:8px}
+  .ptag{display:inline-flex;align-items:center;gap:8px;font-family:'DM Mono',monospace;font-size:12px;color:var(--ocean);background:var(--mint);border-radius:20px;padding:5px 12px;font-weight:500;margin-bottom:12px}
+  .ex-line{font-size:17px;font-weight:700;line-height:2.2;margin:6px 0}
+  select.dd{font-family:'DM Mono',monospace;font-size:15px;border:1.5px solid var(--line);border-radius:9px;padding:6px 8px;font-weight:500;color:var(--ocean);background:#fff;cursor:pointer}
+  select.dd:focus{outline:none;border-color:var(--ocean)}
+  select.dd.okin{border-color:var(--ok);background:#eafaf0}
+  select.dd.badin{border-color:var(--bad);background:#fdeeeb}
+  .free{border:1.5px solid var(--line);border-radius:9px;padding:6px 10px;font-family:inherit;font-weight:700;width:150px}
+  .free:focus{outline:none;border-color:var(--coral)}
+  .corr{font-weight:700;color:var(--ok);font-size:13px;margin-left:6px}
+  .itemfb{font-size:13px;font-weight:700;margin-top:6px}
+  .itemfb.ok{color:var(--ok)}.itemfb.no{color:var(--bad)}
+  .scorebig{font-family:'Fraunces',serif;font-size:64px;font-weight:700;color:var(--ocean);line-height:1}
+  .breakdown{display:grid;gap:8px;margin:18px 0}
+  .brow{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);border-radius:11px;padding:10px 14px;font-weight:700}
+  .brow .pts{font-family:'DM Mono',monospace;color:var(--coral-deep)}
+  .stamp{position:fixed;z-index:1000;pointer-events:none;font-family:'Fraunces',serif;font-weight:700;color:var(--coral-deep);border:4px solid var(--coral-deep);border-radius:12px;padding:6px 14px;font-size:22px;opacity:0;transform:rotate(-14deg) scale(2.4);text-transform:uppercase}
+  .stamp.go{animation:stampin .7s forwards}
+  @keyframes stampin{0%{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(2.4)}30%{opacity:1;transform:translate(-50%,-50%) rotate(-14deg) scale(1)}80%{opacity:1}100%{opacity:0;transform:translate(-50%,-50%) rotate(-14deg) scale(1.05)}}
+  .wbox{border:1.5px solid var(--line);border-radius:13px;padding:13px 15px;margin-bottom:12px;background:#fff}
+  .wprompt{font-weight:800;font-size:16px}
+  .wrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:9px}
+  .wtext{flex:1;min-width:200px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;font-family:inherit;font-weight:700;font-size:15px;color:var(--ink)}
+  .wtext:focus{outline:none;border-color:var(--ocean)}
+  .wtext.okin{border-color:var(--ok);background:#eafaf0}
+  .wtext.badin{border-color:var(--bad);background:#fdeeeb}
+  .wfb{margin-top:8px;font-weight:700;font-size:14px;display:none}
+  .wfb.good{display:block;color:var(--ok)}
+  .wfb.bad{display:block;color:var(--bad)}
+  .footer{text-align:center;margin-top:26px;font-size:12px;color:var(--ink-soft)}
+  .footer a,.footer .lk{color:var(--ocean);cursor:pointer;text-decoration:underline;background:none;border:none;font:inherit}
+  input.name-in{font-family:inherit;font-weight:700;font-size:17px;border:1.5px solid var(--line);border-radius:12px;padding:13px 15px;width:100%;max-width:380px}
+  input.name-in:focus{outline:none;border-color:var(--ocean)}
+  .yourlines{background:#fff;border:1px dashed var(--ocean);border-radius:12px;padding:14px 16px;margin-top:14px}
+  .yourlines li{font-weight:700;margin:5px 0}
+  @media (max-width:560px){.match{gap:12px}.card{padding:20px 16px}}
+  @media (prefers-reduced-motion:reduce){*{animation-duration:.001s !important;transition-duration:.001s !important}}
+</style>
+</head>
+<body>
+<a href="#stage" class="skip">Saltar al contenido</a>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand"><span class="dot" aria-hidden="true">be</span> English Basics A0 · Centro de Plurilingüismo</div>
+    <div class="spacer"></div>
+    <button class="sound-btn" id="soundToggle">🔊 Sonido</button>
+  </header>
+  <div class="progress" id="progress" role="progressbar" aria-label="Progreso del OVA" aria-valuemin="1"></div>
+  <main id="stage" tabindex="-1"></main>
+  <footer class="footer">
+    OVA · El verbo <b>TO BE</b> · Universidad del Magdalena — CREO ·
+    <button class="lk" id="reset">Reiniciar OVA</button><br>
+    <span style="font-size:11px">Esta obra se distribuye bajo licencia CC BY-NC-SA 4.0.</span>
+  </footer>
+</div>
+<script>
+"use strict";
+
+/* ============================ state ============================ */
+const KEY="ova_to_be_v4";
+const DEFAULT={screen:0,name:"",soundOn:true,
+  exam:{p1:null,p2:null,p3:null,p4:null,p5:null,p6:null,p7:null,submitted:false,lines:null}};
+let S=load();
+function load(){ try{ const r=JSON.parse(localStorage.getItem(KEY)); return r?{...DEFAULT,...r,exam:{...DEFAULT.exam,...(r.exam||{})}}:{...DEFAULT}; }catch(e){ return {...DEFAULT}; } }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify(S)); }catch(e){} }
+
+/* ============================ audio ============================ */
+let AC=null;
+function ac(){ if(!AC){ try{ AC=new (window.AudioContext||window.webkitAudioContext)(); }catch(e){} } return AC; }
+function tone(f,d,t,g){ if(!S.soundOn) return; const c=ac(); if(!c) return; if(c.state==="suspended") c.resume();
+  const o=c.createOscillator(),gn=c.createGain(); o.type=t||"sine"; o.frequency.value=f;
+  gn.gain.setValueAtTime(0.0001,c.currentTime); gn.gain.exponentialRampToValueAtTime(g||0.18,c.currentTime+0.01);
+  gn.gain.exponentialRampToValueAtTime(0.0001,c.currentTime+d); o.connect(gn); gn.connect(c.destination);
+  o.start(); o.stop(c.currentTime+d+0.02); }
+function sfxGood(){ tone(523,.12,"triangle",.2); setTimeout(()=>tone(784,.18,"triangle",.2),90); }
+function sfxBad(){ tone(196,.18,"sawtooth",.12); }
+function sfxClick(){ tone(440,.05,"sine",.08); }
+function sfxWin(){ [523,659,784,1046].forEach((f,i)=>setTimeout(()=>tone(f,.22,"triangle",.2),i*120)); }
+
+let voices=[];
+function loadVoices(){ voices=window.speechSynthesis?speechSynthesis.getVoices():[]; }
+if(window.speechSynthesis){ loadVoices(); speechSynthesis.onvoiceschanged=loadVoices; }
+function speak(text,btn,cb){
+  if(!S.soundOn||!window.speechSynthesis){ if(cb) setTimeout(cb,500); return; }
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=.82;
+  const v=voices.find(v=>/en[-_]US/i.test(v.lang)&&/female|samantha|zira|google us/i.test(v.name))||voices.find(v=>/^en/i.test(v.lang));
+  if(v) u.voice=v;
+  let called=false; const done=()=>{ if(called) return; called=true; if(btn) btn.classList.remove("speaking"); if(cb) cb(); };
+  if(btn) btn.classList.add("speaking");
+  u.onend=done; u.onerror=done;
+  setTimeout(done,Math.min(9000,1300+text.length*75));
+  speechSynthesis.speak(u);
+}
+function stamp(t){ const s=document.createElement("div"); s.className="stamp"; s.textContent=t||"¡Bien!";
+  s.style.left="50%"; s.style.top="40%"; s.style.transform="translate(-50%,-50%) rotate(-14deg)";
+  document.body.appendChild(s); requestAnimationFrame(()=>s.classList.add("go")); setTimeout(()=>s.remove(),800); }
+function celebrate(t){ sfxGood(); stamp(t); }
+
+/* ============================ tiny DOM helpers ============================ */
+function el(tag,cls,html){ const e=document.createElement(tag); if(cls) e.className=cls; if(html!=null) e.innerHTML=html; return e; }
+function shuffle(a){ for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function emoji(ch,label){ return `<span role="img" aria-label="${label}">${ch}</span>`; }
+function playBtn(getText,cls){ const b=el("button",cls||"play"); b.type="button"; b.setAttribute("aria-label","Escuchar en inglés");
+  b.innerHTML='<span aria-hidden="true">▶</span>'; b.onclick=function(){ speak(typeof getText==="function"?getText():getText,this); }; return b; }
+function keyActivate(node,fn){ node.tabIndex=0; node.setAttribute("role","button");
+  node.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){ e.preventDefault(); fn(e); } }); }
+
+/* ============================ shell ============================ */
+const SCREENS=[s0,s1,s2,s3,s4,s5,s6,s7,s8,s9,s10,s11,s12,s13];
+const stage=document.getElementById("stage");
+const progress=document.getElementById("progress");
+function renderProgress(){ progress.innerHTML=""; progress.setAttribute("aria-valuemax",String(SCREENS.length-1)); progress.setAttribute("aria-valuenow",String(S.screen));
+  for(let i=1;i<SCREENS.length;i++){ const d=el("div","pstep"); if(i<S.screen) d.classList.add("done"); if(i===S.screen) d.classList.add("current"); progress.appendChild(d); } }
+function go(n){ sfxClick(); if(window.speechSynthesis) speechSynthesis.cancel();
+  S.screen=Math.max(0,Math.min(SCREENS.length-1,n)); save(); render(); window.scrollTo({top:0,behavior:"smooth"}); stage.focus&&stage.focus(); }
+function render(){ renderProgress(); stage.innerHTML=""; SCREENS[S.screen](stage); }
+function nav(parent,o){ o=o||{}; const n=el("div","nav");
+  const b=el("button","btn btn-ghost","← Atrás"); b.type="button"; b.disabled=(o.back==null); b.onclick=()=>go(o.back);
+  const f=el("button","btn btn-primary",o.nextLabel||"Continuar →"); f.type="button"; f.disabled=!!o.nextDisabled; f.onclick=()=>go(o.next);
+  n.append(b,f); parent.appendChild(n); return {b,f}; }
+function feedbackBox(p){ const f=el("div","fb"); f.setAttribute("role","status"); f.setAttribute("aria-live","polite"); p.appendChild(f); return f; }
+function showFb(f,ok,m){ f.className="fb show "+(ok?"good":"bad"); f.innerHTML=(ok?"✓ ":"✕ ")+m; }
+
+/* examples list with accessible audio */
+function exList(parent,items){ const ul=el("ul","ex-list");
+  items.forEach(it=>{ const li=el("li"); const tx=el("span","txt",it.en+(it.es?`<span class="es">${it.es}</span>`:""));
+    const pb=el("button","pico"); pb.type="button"; pb.setAttribute("aria-label","Escuchar el ejemplo: "+it.en);
+    pb.innerHTML='<span aria-hidden="true">▶</span>'; pb.onclick=function(){ speak(it.en); };
+    li.append(tx,pb); ul.appendChild(li); }); parent.appendChild(ul); }
+
+/* stepped activities: show one at a time to reduce density */
+function activitySteps(parent,steps,onAll){
+  const wrap=el("div"); parent.appendChild(wrap);
+  function show(i){
+    const sec=el("section","actstep"); sec.tabIndex=-1;
+    sec.appendChild(el("h3",null,(steps.length>1?`Actividad ${i+1} de ${steps.length} · `:"")+steps[i].title));
+    const host=el("div"); sec.appendChild(host); wrap.appendChild(sec);
+    let advanced=false;
+    steps[i].build(host,()=>{ if(advanced) return; advanced=true;
+      if(i+1<steps.length){ const nb=el("button","btn btn-primary next-act","Siguiente actividad →"); nb.type="button";
+        nb.onclick=()=>{ nb.disabled=true; nb.remove(); show(i+1); };
+        sec.appendChild(nb);
+      } else if(onAll) onAll();
+    });
+    if(i>0) setTimeout(()=>{ sec.scrollIntoView({behavior:"smooth",block:"start"}); sec.focus(); },60);
+  }
+  show(0);
+}
+
+/* ---------- reusable: fill ---------- */
+function makeFill(parent,items,onAll){
+  let solved=0; const N=items.length;
+  items.forEach(it=>{ const row=el("div","sent"); row.style.margin="2px 0";
+    row.appendChild(document.createTextNode(it.b+" "));
+    const og=el("span","opts"); og.setAttribute("role","group"); og.setAttribute("aria-label","Elige la forma del verbo to be");
+    (it.opts||["am","is","are"]).forEach(o=>{ const ch=el("button","chip",o); ch.type="button";
+      ch.onclick=()=>{ if(row.dataset.ok) return; sfxClick();
+        og.querySelectorAll(".chip").forEach(x=>x.classList.remove("sel")); ch.classList.add("sel");
+        if(o===it.ans){ ch.className="chip right"; row.dataset.ok="1"; celebrate("✓"); if(it.audio) speak(it.audio); solved++; if(solved===N&&onAll) onAll(); }
+        else { ch.className="chip wrong"; setTimeout(()=>ch.className="chip",700); } };
+      og.appendChild(ch); });
+    row.appendChild(og); row.appendChild(document.createTextNode(" "+it.a));
+    parent.appendChild(row); });
+}
+
+/* ---------- reusable: multiple choice (with feedback) ---------- */
+function makeMC(parent,items,onAll){
+  let solved=0; const N=items.length;
+  items.forEach(it=>{ const card=el("div","mc");
+    const q=el("div","mc-q",`<span>${it.q}${it.es?`<span class="es">${it.es}</span>`:""}</span>`);
+    if(it.audio){ const pb=playBtn(it.audio); pb.style.cssText="width:40px;height:40px;margin-left:auto;flex:none"; q.appendChild(pb); }
+    card.appendChild(q);
+    const og=el("div","mc-opts"); og.setAttribute("role","group"); og.setAttribute("aria-label","Opciones de respuesta");
+    const ifb=el("div","itemfb"); ifb.setAttribute("aria-live","polite");
+    shuffle([...it.opts]).forEach(o=>{ const b=el("button","lopt",o.t); b.type="button";
+      b.onclick=()=>{ if(card.dataset.ok) return;
+        if(o.ok){ b.classList.add("right"); card.dataset.ok="1"; celebrate("✓"); ifb.className="itemfb ok"; ifb.textContent="✓ Correcto"; solved++; if(solved===N&&onAll) onAll(); }
+        else { b.classList.add("wrong"); sfxBad(); ifb.className="itemfb no"; ifb.innerHTML="✕ "+(it.why||"Inténtalo de nuevo."); setTimeout(()=>b.classList.remove("wrong"),700); } };
+      og.appendChild(b); });
+    card.appendChild(og); card.appendChild(ifb);
+    if(it.audio) setTimeout(()=>speak(it.audio),250);
+    parent.appendChild(card); });
+}
+
+/* ---------- reusable: matching with pastel link indicator ---------- */
+const MPAL=["#fdebc7","#d8efe2","#fcdcd2","#dbe6f6","#efe0f3"];
+function makeMatch(parent,pairs,cfg,onAll){ cfg=cfg||{};
+  const wrap=el("div","match"); const L=el("div"),R=el("div");
+  L.innerHTML=`<div class="col-title">${cfg.lt||""}</div>`; R.innerHTML=`<div class="col-title">${cfg.rt||""}</div>`;
+  let active=null,done=0; const N=pairs.length;
+  pairs.forEach(pr=>{ const m=el("button","mitem",pr.l); m.type="button"; m.dataset.r=pr.r;
+    m.onclick=()=>{ if(m.disabled) return; sfxClick(); L.querySelectorAll(".mitem").forEach(x=>x.classList.remove("active")); m.classList.add("active"); active=m; };
+    L.appendChild(m); });
+  const rights=cfg.reusableRight?[...new Set(pairs.map(p=>p.r))]:shuffle(pairs.map(p=>p.r));
+  rights.forEach(rv=>{ const m=el("button","mitem",rv); m.type="button"; if(cfg.mono) m.style.fontFamily="'DM Mono',monospace";
+    m.onclick=()=>{ if(!active) return;
+      if(active.dataset.r===rv){ const col=MPAL[done%MPAL.length]; const a=active; a.classList.remove("active");
+        [a,m].forEach(x=>{ x.classList.add("justmatched"); x.style.background=col; x.style.borderColor="var(--ok)"; });
+        celebrate("✓"); done++; active=null;
+        setTimeout(()=>{ a.classList.remove("justmatched"); a.classList.add("matched"); a.disabled=true; a.style.background=""; a.style.borderColor="";
+          a.innerHTML=a.innerHTML+' <span style="color:var(--ok);font-family:Nunito">→ '+rv+'</span>';
+          if(!cfg.reusableRight){ m.classList.remove("justmatched"); m.classList.add("matched"); m.disabled=true; m.style.background=""; m.style.borderColor=""; }
+          else { m.classList.remove("justmatched"); m.style.background=""; m.style.borderColor=""; }
+        },650);
+        if(done===N&&onAll) setTimeout(onAll,700); }
+      else { sfxBad(); m.classList.add("shake"); setTimeout(()=>m.classList.remove("shake"),350); } };
+    R.appendChild(m); });
+  wrap.append(L,R); parent.appendChild(wrap);
+}
+
+/* ---------- reusable: sort into buckets (drag + keyboard cycle) ---------- */
+function makeSort(parent,items,buckets,onAll){
+  const bx=el("div","buckets"); bx.style.gridTemplateColumns="repeat("+buckets.length+",1fr)";
+  const bEls={}; buckets.forEach(b=>{ const d=el("div","bucket",`<h4>${b.label}</h4>`); d.dataset.zone="bucket"; d.dataset.key=b.key; bx.appendChild(d); bEls[b.key]=d; });
+  const pool=el("div","pool"); let done=0; const N=items.length; const order=buckets.map(b=>b.key);
+  shuffle([...items]).forEach(it=>{ const s=el("button","scard",it.t); s.type="button"; s._ki=-1;
+    s.setAttribute("aria-label",(it.plain||it.t)+". Pulsa Enter para moverla entre las columnas "+order.join(" y "));
+    function place(key,viaDrag){ const bucket=bEls[key];
+      if(key===it.key){ bucket.appendChild(s); s.classList.add("placed"); s.disabled=true; celebrate("✓"); done++; if(done===N&&onAll) onAll(); return true; }
+      sfxBad(); if(viaDrag) pool.appendChild(s); else bucket.appendChild(s); return false; }
+    makeDraggable(s,null,pool,null,zone=>{ if(zone&&zone.dataset.zone==="bucket") return place(zone.dataset.key,true); return false; },
+      ()=>{ if(s.disabled) return; s._ki=(s._ki+1)%order.length; place(order[s._ki],false); });
+    pool.appendChild(s); });
+  parent.append(bx,pool);
+}
+
+/* ---------- reusable: tap/drag/keyboard builder ---------- */
+function makeBuilder(parent,words,target,onCorrect){
+  const ans=el("div","answer empty"); ans.dataset.zone="answer"; ans.setAttribute("role","list"); ans.setAttribute("aria-label","Oración en construcción");
+  const bank=el("div","bank"); bank.dataset.zone="bank";
+  shuffle([...words]).forEach(w=>{ const t=el("button","tile",w); t.type="button"; t.dataset.w=w; t.setAttribute("aria-label","Palabra "+w);
+    bank.appendChild(t); makeDraggable(t,ans,bank,()=>ans.classList.toggle("empty",!ans.querySelector(".tile"))); });
+  parent.append(ans,bank);
+  const btn=el("button","btn btn-ghost","Revisar oración"); btn.type="button"; btn.style.marginTop="12px"; parent.appendChild(btn);
+  const fb=feedbackBox(parent);
+  btn.onclick=()=>{ const got=[...ans.querySelectorAll(".tile")].map(t=>t.dataset.w);
+    if(got.join(" ")===target.join(" ")){ showFb(fb,true,"¡Correcto! <b>"+target.join(" ").replace(" ?","?")+"</b>"); celebrate("¡Bien!"); speak(target.join(" ").replace(" ?","?")); onCorrect&&onCorrect(); }
+    else { showFb(fb,false,"Aún no. Revisa el orden y la forma del verbo to be."); sfxBad(); } };
+}
+
+/* ---------- reusable: written transformation ---------- */
+function norm(s){ return (s||"").toLowerCase().trim().replace(/[.?!]+$/,"").replace(/\s+/g," ").replace(/[’'`]/g,"'"); }
+function makeWrite(parent,items,onAll){
+  let solved=0; const N=items.length;
+  items.forEach(it=>{ const box=el("div","wbox",`<div class="wprompt">${it.prompt}</div>`);
+    const row=el("div","wrow"); const inp=el("input","wtext"); inp.placeholder="Escribe la oración…"; inp.setAttribute("aria-label","Escribe tu respuesta");
+    const btn=el("button","btn btn-ghost","Revisar"); btn.type="button"; btn.style.padding="9px 16px";
+    row.append(inp,btn); box.appendChild(row); const fb=el("div","wfb"); fb.setAttribute("aria-live","polite"); box.appendChild(fb);
+    function check(){ if(box.dataset.ok) return; const v=norm(inp.value); if(!v) return;
+      if(it.accept.map(norm).includes(v)){ box.dataset.ok="1"; inp.classList.add("okin"); inp.disabled=true; btn.disabled=true;
+        fb.className="wfb good"; fb.innerHTML="✓ ¡Correcto! <b>"+it.model+"</b>"; celebrate("✓"); speak(it.model.replace(/\s+\?/,"?"));
+        solved++; if(solved===N&&onAll) onAll(); }
+      else { inp.classList.add("badin"); setTimeout(()=>inp.classList.remove("badin"),700);
+        fb.className="wfb bad"; fb.innerHTML="✕ Aún no. "+(it.hint||"")+" Inténtalo otra vez."; sfxBad(); } }
+    btn.onclick=check; inp.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); check(); } });
+    parent.appendChild(box); });
+}
+
+/* ---------- shared branching scenario ---------- */
+function runScenario(p,cfg){
+  const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">${cfg.eyebrow}</p><h2>${cfg.title}</h2><p class="lead">${cfg.intro}</p>`;
+  const scene=el("div"); scene.setAttribute("aria-live","polite"); c.appendChild(scene); const fb=feedbackBox(c); p.appendChild(c);
+  const {f}=nav(p,{back:cfg.back,next:cfg.next,nextDisabled:true});
+  let n=0,busy=false;
+  function renderNode(){ scene.innerHTML=""; fb.className="fb";
+    if(n>=cfg.nodes.length){ scene.innerHTML=`<div class="scene"><div class="avatar">${cfg.avatar}</div><div class="bubble">${cfg.endText}<span class="es">${cfg.endEs}</span></div></div><p class="lead" style="text-align:center"><b>${cfg.endNote}</b></p>`;
+      speak(cfg.endText.replace(/<[^>]+>/g,""),null,()=>sfxWin()); f.disabled=false; return; }
+    const node=cfg.nodes[n];
+    const sc=el("div","scene",`<div class="avatar">${cfg.avatar}</div><div class="bubble">${node.q}<span class="es">${node.es}</span></div>`);
+    const play=playBtn(node.q); play.setAttribute("aria-label","Escuchar la pregunta"); play.style.marginLeft="auto"; sc.appendChild(play);
+    const ch=el("div","choices"); ch.setAttribute("role","group"); ch.setAttribute("aria-label","Elige tu respuesta");
+    shuffle([...node.ch]).forEach(o=>{ const b=el("button","choice","“"+o.t+"”"); b.type="button";
+      b.onclick=()=>{ if(busy) return;
+        if(o.ok){ busy=true; celebrate("✓"); ch.querySelectorAll(".choice").forEach(x=>x.disabled=true); b.style.borderColor="var(--ok)"; b.style.background="#eafaf0";
+          speak(o.t,null,()=>{ n++; busy=false; renderNode(); }); }
+        else { sfxBad(); b.style.borderColor="var(--bad)"; setTimeout(()=>b.style.borderColor="",700); showFb(fb,false,o.why||"Esa forma no concuerda con el sujeto. Inténtalo de nuevo."); } };
+      ch.appendChild(b); });
+    scene.append(sc,ch); setTimeout(()=>speak(node.q,play),300);
+  }
+  renderNode();
+}
+
+/* ============================================================ SCREENS ============================================================ */
+
+/* 0 — PORTADA */
+function s0(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Sesión 11 · Unidad 3 — Consolidación BE · OVA evaluable</p>
+  <h1>El verbo <span style="color:var(--coral-deep)">TO&nbsp;BE</span>:<br>tu carta de presentación</h1>
+  <p class="lead">El verbo <b>to be</b> (<span class="be">am</span> · <span class="be">is</span> · <span class="be">are</span>) es la base para presentarte en inglés: decir quién eres, de dónde eres y a qué te dedicas. Aprenderás paso a paso la forma <b>afirmativa</b>, la <b>negativa</b> y la <b>interrogativa</b>, con práctica antes de avanzar.</p>
+  <div class="model"><div><div class="en">I <span class="tgt">am</span> a professor. I <span class="tgt">am</span> from Santa Marta.</div><div class="es">Soy profesor(a). Soy de Santa Marta.</div></div></div>
+  <p class="lead"><b>¿Cómo funciona la nota?</b> Las prácticas son para aprender (puedes reintentar). Al final hay una <b>evaluación de 50 puntos</b> que se califica sola, te da <b>retroalimentación de cada ítem</b> y genera un <b>resumen descargable</b>.</p>
+  <label for="nameInput" style="font-weight:800;display:block;margin:14px 0 8px">Escribe tu nombre completo para personalizar tu carnet:</label>`;
+  const mp=playBtn("I am a professor. I am from Santa Marta."); c.querySelector(".model").appendChild(mp);
+  const inp=el("input","name-in"); inp.id="nameInput"; inp.placeholder="Ej.: María Fernanda Pérez"; inp.value=S.name||"";
+  inp.oninput=()=>{ S.name=inp.value; save(); }; c.appendChild(inp); p.appendChild(c);
+  const {f}=nav(p,{back:null,next:1,nextLabel:"Comenzar →"});
+  f.onclick=()=>{ if(!S.name.trim()){ inp.focus(); inp.style.borderColor="var(--coral)"; return; } go(1); };
+}
+
+/* 1 — AFIRMATIVA */
+function s1(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Repaso · Paso 1 de 3</p><h2>Forma afirmativa</h2>
+  <p class="lead">El verbo <i>to be</i> cambia según el sujeto: <b>I am</b>, <b>you/we/they are</b>, <b>he/she/it is</b>. Estructura: <b>sujeto + am/is/are + complemento</b>. Toca cada tarjeta para girarla y escuchar.</p>`;
+  const deck=el("div","deck");
+  [["I","am","I am a teacher."],["You","are","You are a student."],["He","is","He is my friend."],["She","is","She is Colombian."],["It","is","It is a sunny day."],["We","are","We are colleagues."],["They","are","They are professors."]]
+    .forEach(cd=>{ const fl=el("div","flip",`<div class="flip-in"><div class="face front"><span class="subj">${cd[0]}</span></div><div class="face back"><span class="form">${cd[1]}</span><span class="ex">${cd[2]}</span></div></div>`);
+      const act=()=>{ fl.classList.toggle("flipped"); sfxClick(); const fl2=fl.classList.contains("flipped"); fl.setAttribute("aria-pressed",fl2?"true":"false"); if(fl2) speak(cd[2]); };
+      fl.onclick=act; fl.setAttribute("aria-label",`Tarjeta del sujeto ${cd[0]}. Pulsa para ver la forma del verbo to be.`); fl.setAttribute("aria-pressed","false"); keyActivate(fl,act);
+      deck.appendChild(fl); });
+  c.appendChild(deck);
+  c.appendChild(el("h3",null,"Práctica breve · Completa con am / is / are"));
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:0,next:2,nextDisabled:true});
+  makeFill(host,[
+    {b:"I",a:"a teacher.",ans:"am",audio:"I am a teacher."},
+    {b:"She",a:"Colombian.",ans:"is",audio:"She is Colombian."},
+    {b:"They",a:"my friends.",ans:"are",audio:"They are my friends."},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 2 — NEGATIVA */
+function s2(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Repaso · Paso 2 de 3</p><h2>Forma negativa</h2>
+  <div class="qbox"><b>Regla:</b> agrega <b>not</b> justo después del verbo to be.<br>
+  <span class="be">I am not</span> · <span class="be">he is not (isn't)</span> · <span class="be">they are not (aren't)</span></div>`;
+  exList(c,[
+    {en:"I am not tired.",es:"No estoy cansado(a)."},
+    {en:"She is not a doctor.",es:"Ella no es doctora."},
+    {en:"We are not ready.",es:"No estamos listos."},
+  ]);
+  c.appendChild(el("h3",null,"Práctica breve · Elige la oración negativa correcta"));
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:1,next:3,nextDisabled:true});
+  makeMC(host,[
+    {q:"Negativa de <i>He is my friend.</i>",opts:[{t:"He is not my friend.",ok:true},{t:"He not is my friend.",ok:false},{t:"He no is my friend.",ok:false}],why:"La negativa agrega <b>not</b> después del verbo to be: <i>is not</i>."},
+    {q:"Negativa de <i>They are ready.</i>",opts:[{t:"They are not ready.",ok:true},{t:"They not are ready.",ok:false},{t:"They don't ready.",ok:false}],why:"Con to be no se usa <i>don't</i>: es <i>are not / aren't</i>."},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 3 — INTERROGATIVA */
+function s3(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Repaso · Paso 3 de 3</p><h2>Forma interrogativa</h2>
+  <div class="qbox"><b>Regla:</b> en las preguntas, el verbo to be va <b>al inicio</b>.<br>
+  <span class="be">Are you a student?</span> · <span class="be">Is she Colombian?</span><br>
+  Respuestas cortas: <span class="be">Yes, I am.</span> · <span class="be">No, I am not.</span></div>`;
+  exList(c,[
+    {en:"Are you a new professor?",es:"¿Eres profesor(a) nuevo(a)?"},
+    {en:"Is he from Brazil?",es:"¿Él es de Brasil?"},
+    {en:"Yes, I am. / No, I am not.",es:"Sí, lo soy. / No, no lo soy."},
+  ]);
+  c.appendChild(el("h3",null,"Práctica breve · Preguntas y respuestas"));
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:2,next:4,nextDisabled:true});
+  makeMC(host,[
+    {q:"Pregunta de <i>You are a student.</i>",opts:[{t:"Are you a student?",ok:true},{t:"You are a student?",ok:false},{t:"Do you a student?",ok:false}],why:"El verbo to be va al inicio: <i>Are you…?</i>"},
+    {q:"Responde: <i>Are you Colombian?</i>",opts:[{t:"Yes, I am.",ok:true},{t:"Yes, I are.",ok:false},{t:"Yes, I is.",ok:false}],why:"Con <i>I</i> usamos <i>am</i>: <i>Yes, I am.</i>"},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 4 — BLOQUE 1 nombre y edad */
+function s4(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Bloque 1 · Nombre y edad</p><h2>Decir tu nombre y tu edad</h2>
+  <div class="qbox"><b>Preguntas clave:</b><br>• <i>What is your name?</i> → My name <b>is</b> Ana. / I <b>am</b> Ana.<br>• <i>How old are you?</i> → I <b>am</b> 25 years old.</div>`;
+  exList(c,[
+    {en:"My name is Daniel.",es:"Mi nombre es Daniel."},
+    {en:"I am twenty years old.",es:"Tengo veinte años."},
+    {en:"What is your name? How old are you?",es:"¿Cómo te llamas? ¿Cuántos años tienes?"},
+  ]);
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:3,next:5,nextDisabled:true});
+  activitySteps(host,[
+    {title:"Completa con am / is / are",build:(h,done)=>makeFill(h,[
+      {b:"My name",a:"María.",ans:"is",audio:"My name is María."},
+      {b:"I",a:"twenty-eight years old.",ans:"am",audio:"I am twenty-eight years old."},
+      {b:"My brother",a:"thirty years old.",ans:"is",audio:"My brother is thirty years old."},
+    ],done)},
+    {title:"Empareja la pregunta con su respuesta",build:(h,done)=>makeMC(h,[
+      {q:"What is your name?",es:"¿Cómo te llamas?",opts:[{t:"My name is Ana.",ok:true},{t:"I am 20 years old.",ok:false},{t:"Yes, I am.",ok:false}],why:"<i>What is your name?</i> se responde con el nombre."},
+      {q:"How old are you?",es:"¿Cuántos años tienes?",opts:[{t:"I am 22 years old.",ok:true},{t:"My name is Luis.",ok:false},{t:"I am from Cali.",ok:false}],why:"La edad se dice con <i>I am … years old</i>."},
+      {q:"Are you a new student?",es:"¿Eres estudiante nuevo(a)?",opts:[{t:"Yes, I am.",ok:true},{t:"Yes, I is.",ok:false},{t:"My name is Sara.",ok:false}],why:"Respuesta corta con <i>I</i>: <i>Yes, I am.</i>"},
+    ],done)},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 5 — RECONOCIMIENTO DE SUJETO */
+function s5(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Foco · Reconocer el sujeto</p><h2>¿Quién es el sujeto? ¿<i>is</i> o <i>are</i>?</h2>
+  <p class="lead">El sujeto no siempre es un pronombre. Puede ser un <b>nombre</b> o un <b>sustantivo</b>. Lo importante es si es <b>singular</b> (→ is) o <b>plural</b> (→ are).</p>
+  <div class="qbox"><b>Tom</b> = he → <span class="be">is</span> · <b>The cat</b> = it → <span class="be">is</span><br>
+    <b>The dogs</b> = they → <span class="be">are</span> · <b>John and Silva</b> = they → <span class="be">are</span></div>`;
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:4,next:6,nextDisabled:true});
+  activitySteps(host,[
+    {title:"Completa con is / are",build:(h,done)=>makeFill(h,[
+      {b:"Tom",a:"a doctor.",ans:"is",opts:["is","are"],audio:"Tom is a doctor."},
+      {b:"The cat",a:"under the bed.",ans:"is",opts:["is","are"],audio:"The cat is under the bed."},
+      {b:"The dogs",a:"big.",ans:"are",opts:["is","are"],audio:"The dogs are big."},
+      {b:"John and Silva",a:"teachers.",ans:"are",opts:["is","are"],audio:"John and Silva are teachers."},
+      {b:"My sister",a:"a student.",ans:"is",opts:["is","are"],audio:"My sister is a student."},
+    ],done)},
+    {title:"Arrastra o usa Enter para clasificar cada sujeto",build:(h,done)=>makeSort(h,[
+      {t:"Tom",key:"is"},{t:"The students",key:"are"},{t:"My mother",key:"is"},
+      {t:"Ana and Luis",key:"are"},{t:"The book",key:"is"},{t:"My parents",key:"are"},
+    ],[{label:"is (singular)",key:"is"},{label:"are (plural)",key:"are"}],done)},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 6 — BLOQUE 2 origen y nacionalidad */
+function s6(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Bloque 2 · Origen y nacionalidad</p><h2>Decir de dónde eres</h2>
+  <div class="qbox"><b>Preguntas clave:</b><br>• <i>Where are you from?</i> → I <b>am</b> from Colombia.<br>• <i>What is your nationality?</i> → I <b>am</b> Colombian.</div>`;
+  exList(c,[
+    {en:"I am from Mexico. I am Mexican.",es:"Soy de México. Soy mexicano(a)."},
+    {en:"She is from Brazil. She is Brazilian.",es:"Ella es de Brasil. Es brasileña."},
+    {en:"They are from Spain. They are Spanish.",es:"Ellos son de España. Son españoles."},
+  ]);
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:5,next:7,nextDisabled:true});
+  activitySteps(host,[
+    {title:"Empareja el país con su nacionalidad",build:(h,done)=>makeMatch(h,[
+      {l:"Colombia",r:"Colombian"},{l:"Mexico",r:"Mexican"},{l:"Brazil",r:"Brazilian"},{l:"Spain",r:"Spanish"},{l:"France",r:"French"},
+    ],{lt:"País",rt:"Nacionalidad"},done)},
+    {title:"Completa con am / is / are (origen)",build:(h,done)=>makeFill(h,[
+      {b:"I",a:"from Santa Marta.",ans:"am",audio:"I am from Santa Marta."},
+      {b:"He",a:"from Brazil. He is Brazilian.",ans:"is",audio:"He is from Brazil. He is Brazilian."},
+      {b:"They",a:"from Spain. They are Spanish.",ans:"are",audio:"They are from Spain. They are Spanish."},
+    ],done)},
+    {title:"Escucha, pregunta y responde",build:(h,done)=>makeMC(h,[
+      {q:"Escucha y elige la oración correcta:",audio:"She is from Mexico.",opts:[{t:"She is from Mexico.",ok:true},{t:"She are from Mexico.",ok:false},{t:"She am from Mexico.",ok:false}],why:"Con <i>She</i> usamos <i>is</i>."},
+      {q:"Da la pregunta para: <i>“I am from Cartagena.”</i>",opts:[{t:"Where are you from?",ok:true},{t:"How old are you?",ok:false},{t:"What is your name?",ok:false}],why:"El origen se pregunta con <i>Where are you from?</i>"},
+      {q:"Responde: <i>Are you Colombian?</i>",opts:[{t:"Yes, I am.",ok:true},{t:"Yes, I are.",ok:false},{t:"Yes, you is.",ok:false}],why:"Con <i>I</i>: <i>Yes, I am.</i>"},
+    ],done)},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 7 — BLOQUE 3 ocupación y estudios */
+function s7(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Bloque 3 · Ocupación y estudios</p><h2>Decir a qué te dedicas</h2>
+  <div class="qbox"><b>Preguntas clave:</b><br>• <i>What do you do?</i> / <i>Are you a teacher?</i> → I <b>am</b> a teacher.<br>• <i>Are you a student?</i> → Yes, I <b>am</b>. / No, I <b>am</b> not.</div>`;
+  exList(c,[
+    {en:"I am a teacher. I am a student too.",es:"Soy profesor(a). También soy estudiante."},
+    {en:"She is a doctor at the hospital.",es:"Ella es doctora en el hospital."},
+    {en:"We are professors at the university.",es:"Somos profesores en la universidad."},
+  ]);
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:6,next:8,nextDisabled:true});
+  activitySteps(host,[
+    {title:"Ordena la oración (arrastra, toca o usa Enter)",build:(h,done)=>makeBuilder(h,["I","am","a","teacher","is"],["I","am","a","teacher"],done)},
+    {title:"Corrige el verbo to be",build:(h,done)=>{
+      const errs=[{s:"He are a doctor.",a:"is",bad:"are"},{s:"I is a professor.",a:"am",bad:"is"},{s:"They is students.",a:"are",bad:"is"}];
+      const est=errs.map(()=>false);
+      errs.forEach((e,i)=>{ const row=el("div","err-row",`<span class="err-sent">${e.s.replace(e.bad,'<span style="color:var(--bad);text-decoration:line-through">'+e.bad+'</span>')}</span>`);
+        const inp=el("input","err-input"); inp.placeholder="am / is / are"; inp.setAttribute("aria-label","Escribe la forma correcta para: "+e.s);
+        inp.oninput=()=>{ const v=inp.value.trim().toLowerCase();
+          if(v===e.a){ inp.className="err-input right"; if(!est[i]){ est[i]=true; celebrate("✓"); if(est.every(Boolean)) done(); } }
+          else { inp.className="err-input"+(v?" wrong":""); est[i]=false; } };
+        row.appendChild(inp); h.appendChild(row); });
+    }},
+    {title:"Pregunta y respuesta",build:(h,done)=>makeMC(h,[
+      {q:"Da la pregunta: <i>“I am a teacher.”</i>",opts:[{t:"What do you do?",ok:true},{t:"Where are you from?",ok:false},{t:"How old are you?",ok:false}],why:"La ocupación se pregunta con <i>What do you do?</i>"},
+      {q:"Responde (negativo): <i>Are you a student?</i>",opts:[{t:"No, I am not.",ok:true},{t:"No, I not am.",ok:false},{t:"No, I is not.",ok:false}],why:"Negativo corto con <i>I</i>: <i>No, I am not.</i>"},
+    ],done)},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 8 — BLOQUE 4 favoritos */
+function s8(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Bloque 4 · Gustos y favoritos</p><h2>Hablar de tus favoritos</h2>
+  <div class="qbox"><b>Preguntas clave:</b><br>• <i>What is your favorite color?</i> → My favorite color <b>is</b> blue.<br>• <i>What are your hobbies?</i> → My hobbies <b>are</b> reading and music.<br>
+  <span class="hint-mini">Un favorito (singular) → <b>is</b>. Varios favoritos (plural) → <b>are</b>.</span></div>`;
+  exList(c,[
+    {en:"My favorite color is green.",es:"Mi color favorito es el verde."},
+    {en:"My favorite food is arepa.",es:"Mi comida favorita es la arepa."},
+    {en:"My hobbies are music and football.",es:"Mis pasatiempos son la música y el fútbol."},
+  ]);
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:7,next:9,nextDisabled:true});
+  activitySteps(host,[
+    {title:"¿is o are? Piensa si el sujeto es singular o plural",build:(h,done)=>makeFill(h,[
+      {b:"My favorite color",a:"blue.",ans:"is",opts:["is","are"],audio:"My favorite color is blue."},
+      {b:"My favorite hobbies",a:"reading and cooking.",ans:"are",opts:["is","are"],audio:"My favorite hobbies are reading and cooking."},
+      {b:"My favorite food",a:"pizza.",ans:"is",opts:["is","are"],audio:"My favorite food is pizza."},
+      {b:"My favorite sports",a:"soccer and tennis.",ans:"are",opts:["is","are"],audio:"My favorite sports are soccer and tennis."},
+    ],done)},
+    {title:"Pregunta y respuesta",build:(h,done)=>makeMC(h,[
+      {q:"Da la pregunta: <i>“My favorite color is red.”</i>",opts:[{t:"What is your favorite color?",ok:true},{t:"What are your hobbies?",ok:false},{t:"Where are you from?",ok:false}],why:"Para un favorito singular: <i>What is your favorite…?</i>"},
+      {q:"Responde: <i>What is your favorite food?</i>",opts:[{t:"My favorite food is sancocho.",ok:true},{t:"My favorite food are sancocho.",ok:false},{t:"I am sancocho.",ok:false}],why:"<i>food</i> es singular → <i>is</i>."},
+    ],done)},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 9 — TRANSFORMACIÓN +/-/? (escritura) */
+function s9(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Foco · Las tres formas</p><h2>Afirmativa → Negativa → Pregunta</h2>
+  <div class="qbox">Afirmativa: <span class="be">She is a doctor.</span><br>
+    Negativa (agrega <b>not</b>): <span class="be">She is not a doctor.</span><br>
+    Pregunta (verbo to be <b>al inicio</b>): <span class="be">Is she a doctor?</span></div>`;
+  const host=el("div"); c.appendChild(host); p.appendChild(c);
+  const {f}=nav(p,{back:8,next:10,nextDisabled:true});
+  activitySteps(host,[
+    {title:"Escribe la forma NEGATIVA",build:(h,done)=>makeWrite(h,[
+      {prompt:"Escribe la NEGATIVA de: <i>I am tired.</i>",accept:["i am not tired","i'm not tired"],model:"I am not tired.",hint:"Agrega <b>not</b> después del verbo to be."},
+      {prompt:"Escribe la NEGATIVA de: <i>They are ready.</i>",accept:["they are not ready","they aren't ready","they're not ready"],model:"They are not ready.",hint:"Agrega <b>not</b> después de <i>are</i>."},
+      {prompt:"Escribe la NEGATIVA de: <i>He is my friend.</i>",accept:["he is not my friend","he isn't my friend","he's not my friend"],model:"He is not my friend.",hint:"Agrega <b>not</b> después de <i>is</i>."},
+    ],done)},
+    {title:"Escribe la forma de PREGUNTA",build:(h,done)=>makeWrite(h,[
+      {prompt:"Escribe la PREGUNTA de: <i>You are a student.</i>",accept:["are you a student"],model:"Are you a student?",hint:"El verbo to be va <b>al inicio</b>."},
+      {prompt:"Escribe la PREGUNTA de: <i>She is Colombian.</i>",accept:["is she colombian"],model:"Is she Colombian?",hint:"Empieza con <i>Is…</i>"},
+      {prompt:"Escribe la PREGUNTA de: <i>They are teachers.</i>",accept:["are they teachers"],model:"Are they teachers?",hint:"Empieza con <i>Are…</i>"},
+    ],done)},
+    {title:"Ordena la PREGUNTA (arrastra, toca o usa Enter)",build:(h,done)=>makeBuilder(h,["Are","you","a","teacher","?"],["Are","you","a","teacher","?"],done)},
+  ],()=>{ f.disabled=false; sfxWin(); });
+}
+
+/* 10 — ESCENARIO CAFÉ */
+function s10(p){ runScenario(p,{
+  eyebrow:"Escenario · Un café en Unimagdalena", title:"Conversa con tu nueva colega",
+  intro:"Escucha a la profesora Elena y elige siempre la respuesta con el verbo <i>to be</i> correcto. El audio de tu respuesta se reproduce completo antes de continuar.",
+  avatar:emoji("👩‍🏫","Profesora Elena"), back:9, next:11,
+  endText:"Welcome to Unimagdalena! We are happy to have you. "+emoji("🎉","celebración"),
+  endEs:"¡Bienvenido(a) a Unimagdalena! Estamos felices de tenerte.", endNote:"¡Conversación completada! Usaste el verbo to be con naturalidad.",
+  nodes:[
+    {q:"Hello! Are you a new professor?",es:"¡Hola! ¿Eres profesor(a) nuevo(a)?",ch:[{t:"Yes, I am a new professor.",ok:true},{t:"Yes, I is a new professor.",ok:false,why:"Con <i>I</i> usamos <i>am</i>."},{t:"Yes, I are a new professor.",ok:false,why:"Con <i>I</i> usamos <i>am</i>, no <i>are</i>."}]},
+    {q:"Nice! Where are you from?",es:"¡Qué bien! ¿De dónde eres?",ch:[{t:"I am from Santa Marta.",ok:true},{t:"I is from Santa Marta.",ok:false,why:"Con <i>I</i> usamos <i>am</i>."},{t:"I are from Santa Marta.",ok:false,why:"Con <i>I</i> usamos <i>am</i>."}]},
+    {q:"Great! Are your colleagues friendly?",es:"¡Genial! ¿Tus colegas son amables?",ch:[{t:"Yes, they are very friendly.",ok:true},{t:"Yes, they is very friendly.",ok:false,why:"<i>they</i> es plural → <i>are</i>."},{t:"Yes, they am very friendly.",ok:false,why:"<i>they</i> es plural → <i>are</i>."}]},
+  ]});
+}
+
+/* 11 — ESCENARIO BIBLIOTECA (nuevo) */
+function s11(p){ runScenario(p,{
+  eyebrow:"Escenario · Inscripción en la biblioteca", title:"Una breve entrevista en la biblioteca",
+  intro:"Antes de la evaluación, completa tu inscripción. El bibliotecario Mateo te hará algunas preguntas: elige la respuesta con el verbo <i>to be</i> correcto.",
+  avatar:emoji("🧑‍💼","Bibliotecario Mateo"), back:10, next:12,
+  endText:"Perfect! You are registered now. Welcome to the library! "+emoji("📚","libros"),
+  endEs:"¡Perfecto! Ya estás inscrito(a). ¡Bienvenido(a) a la biblioteca!", endNote:"¡Inscripción completada! Diste toda tu información con el verbo to be.",
+  nodes:[
+    {q:"Good morning! Are you a student here?",es:"¡Buenos días! ¿Eres estudiante aquí?",ch:[{t:"Yes, I am a student.",ok:true},{t:"Yes, I are a student.",ok:false,why:"Con <i>I</i> usamos <i>am</i>."},{t:"Yes, I be a student.",ok:false,why:"La forma correcta con <i>I</i> es <i>am</i>."}]},
+    {q:"What is your name?",es:"¿Cómo te llamas?",ch:[{t:"My name is Camila.",ok:true},{t:"My name are Camila.",ok:false,why:"<i>name</i> es singular → <i>is</i>."},{t:"I name is Camila.",ok:false,why:"Se dice <i>My name is…</i>"}]},
+    {q:"How old are you?",es:"¿Cuántos años tienes?",ch:[{t:"I am twenty years old.",ok:true},{t:"I is twenty years old.",ok:false,why:"Con <i>I</i> usamos <i>am</i>."},{t:"I have twenty years old.",ok:false,why:"En inglés la edad usa to be: <i>I am … years old</i>."}]},
+    {q:"Are these books yours?",es:"¿Estos libros son tuyos?",ch:[{t:"Yes, they are mine.",ok:true},{t:"Yes, they is mine.",ok:false,why:"<i>books</i> es plural → <i>are</i>."},{t:"Yes, it are mine.",ok:false,why:"<i>they</i> (plural) → <i>are</i>."}]},
+  ]});
+}
+
+/* 12 — EVALUACIÓN (50 pts) con feedback formativo */
+function s12(p){ const c=el("div","card");
+  c.innerHTML=`<p class="eyebrow">Evaluación 6 · 50 puntos · Verbo to be</p><h2>Demuestra lo que aprendiste</h2>
+  <p class="lead">Se califica automáticamente y verás la <b>corrección y explicación de cada ítem</b>. Respóndela completa y pulsa <b>Calificar</b>. Puedes volver a calificar cuando quieras.</p>`;
+  const reveals=[];
+
+  /* P1 (8) */
+  const P1=part(c,"Parte 1 · Elige am / is / are","8 pts");
+  const q1=[{pre:"Tom",post:"a doctor.",a:"is"},{pre:"The dogs",post:"big.",a:"are"},
+    {pre:"I",post:"a teacher.",a:"am"},{pre:"John and Maria",post:"students.",a:"are"}];
+  const a1=q1.map(()=>null);
+  q1.forEach((it,i)=>{ const r=el("div","ex-line"); r.append(it.pre+" "); const s=mkSel(["am","is","are"],v=>a1[i]=v); s.setAttribute("aria-label","Verbo to be para "+it.pre); r.appendChild(s); r.append(" "+it.post); P1.appendChild(r);
+    reveals.push(()=>markSel(s,a1[i]===it.a,it.a,`Con “${it.pre}” usamos “${it.a}”.`)); });
+
+  /* P2 (8) */
+  const P2=part(c,"Parte 2 · Corrige el verbo to be","8 pts");
+  const q2=[{s:"He are my friend.",a:"is",subj:"He"},{s:"I is 30 years old.",a:"am",subj:"I"},{s:"You is from Bogotá.",a:"are",subj:"You"},{s:"The books is on the table.",a:"are",subj:"The books"}];
+  const a2=q2.map(()=>"");
+  q2.forEach((e,i)=>{ const r=el("div","err-row",`<span class="err-sent">${e.s}</span>`);
+    const inp=el("input","err-input"); inp.placeholder="am / is / are"; inp.setAttribute("aria-label","Forma correcta para: "+e.s); inp.oninput=()=>a2[i]=inp.value.trim().toLowerCase(); r.appendChild(inp); P2.appendChild(r);
+    reveals.push(()=>{ const ok=a2[i]===e.a; inp.disabled=true; inp.className="err-input "+(ok?"right":"wrong");
+      if(!ok) inp.insertAdjacentHTML("afterend",`<span class="corr">✓ ${e.a} · con “${e.subj}” se usa “${e.a}”</span>`); }); });
+
+  /* P3 transform (8) */
+  const P3=part(c,"Parte 3 · Transforma la oración","8 pts");
+  const q3=[
+    {q:"NEGATIVA: <i>She is a doctor.</i>",opts:[{t:"She is not a doctor.",ok:true},{t:"She not is a doctor.",ok:false},{t:"She is a doctor not.",ok:false}],why:"La negativa agrega <b>not</b> después del verbo to be."},
+    {q:"NEGATIVA: <i>They are ready.</i>",opts:[{t:"They are not ready.",ok:true},{t:"They not are ready.",ok:false},{t:"They are ready not.",ok:false}],why:"<i>not</i> va justo después de <i>are</i>."},
+    {q:"PREGUNTA: <i>You are a student.</i>",opts:[{t:"Are you a student?",ok:true},{t:"You are a student?",ok:false},{t:"Do you a student?",ok:false}],why:"En la pregunta, el verbo to be va al inicio."},
+    {q:"PREGUNTA: <i>He is Colombian.</i>",opts:[{t:"Is he Colombian?",ok:true},{t:"Are he Colombian?",ok:false},{t:"He is Colombian?",ok:false}],why:"Empieza con <i>Is</i> porque el sujeto es <i>he</i>."},
+  ];
+  const a3=q3.map(()=>null); examMC(P3,q3,a3,reveals);
+
+  /* P4 ordenar (8) */
+  const P4=part(c,"Parte 4 · Ordena las oraciones (toca o usa Enter)","8 pts");
+  const builds=[{t:["I","am","a","student"],x:"is",why:"Orden: sujeto + am/is/are + complemento."},{t:["Is","she","a","teacher","?"],x:"are",why:"En la pregunta, el verbo to be va al inicio."}];
+  const a4=builds.map(()=>[]);
+  builds.forEach((bd,bi)=>{ P4.appendChild(el("div","hint-mini",bi===0?"Afirmativa:":"Pregunta:"));
+    const ans=el("div","answer empty"); ans.setAttribute("role","list"); ans.setAttribute("aria-label","Oración en construcción"); const bank=el("div","bank");
+    shuffle([...bd.t,bd.x]).forEach(w=>{ const t=el("button","tile",w); t.type="button"; t.dataset.w=w; t.setAttribute("aria-label","Palabra "+w);
+      t.onclick=()=>{ sfxClick(); if(t.parentElement===bank){ ans.appendChild(t); t.classList.add("in-answer"); } else { bank.appendChild(t); t.classList.remove("in-answer"); }
+        ans.classList.toggle("empty",!ans.querySelector(".tile")); a4[bi]=[...ans.querySelectorAll(".tile")].map(x=>x.dataset.w); };
+      bank.appendChild(t); });
+    const bfb=el("div","itemfb"); bfb.setAttribute("aria-live","polite"); P4.append(ans,bank,bfb);
+    reveals.push(()=>{ const ok=a4[bi].join(" ")===bd.t.join(" "); ans.style.borderColor=ok?"var(--ok)":"var(--bad)";
+      [...ans.querySelectorAll(".tile"),...bank.querySelectorAll(".tile")].forEach(t=>{ t.onclick=null; t.disabled=true; });
+      bfb.className="itemfb "+(ok?"ok":"no"); bfb.innerHTML=ok?"✓ Correcto":("✕ "+bd.why+" Respuesta: <b>"+bd.t.join(" ").replace(" ?","?")+"</b>"); }); });
+
+  /* P5 lectura (6) */
+  const P5=part(c,"Parte 5 · Lectura","6 pts");
+  P5.appendChild(el("div","reading",`Hi! My name <b>is</b> Daniel. I <b>am</b> from Cartagena, Colombia. I <b>am</b> a teacher at a university. My favorite color <b>is</b> blue. My two brothers <b>are</b> doctors. We <b>are</b> a happy family.`));
+  const rPlay=el("button","btn btn-ghost","▶ Escuchar el texto"); rPlay.type="button"; rPlay.style.marginBottom="10px";
+  rPlay.onclick=function(){ speak("Hi! My name is Daniel. I am from Cartagena, Colombia. I am a teacher at a university. My favorite color is blue. My two brothers are doctors. We are a happy family.",null); };
+  P5.appendChild(rPlay);
+  const q5=[
+    {q:"Where is Daniel from?",opts:[{t:"He is from Cartagena.",ok:true},{t:"He is from Bogotá.",ok:false},{t:"He is from Mexico.",ok:false}],why:"El texto dice <i>I am from Cartagena</i>."},
+    {q:"Is Daniel a doctor?",opts:[{t:"No, he is a teacher.",ok:true},{t:"Yes, he is a doctor.",ok:false},{t:"No, he is a student.",ok:false}],why:"El texto dice <i>I am a teacher</i>."},
+    {q:"Are his brothers doctors?",opts:[{t:"Yes, they are.",ok:true},{t:"No, they are not.",ok:false},{t:"Yes, he is.",ok:false}],why:"El texto dice <i>My two brothers are doctors</i>."},
+  ];
+  const a5=q5.map(()=>null); examMC(P5,q5,a5,reveals);
+
+  /* P6 presentación (8) */
+  const P6=part(c,"Parte 6 · Arma tu presentación","8 pts");
+  P6.appendChild(el("p","hint-mini","Escribe tu información y elige el verbo to be. Solo se califica el verbo; estas oraciones aparecerán en tu resumen."));
+  const lines=[{pre:"My name",ans:"is",free:"tu nombre",post:"."},
+    {pre:"I",ans:"am",free:"tu edad",post:"years old."},
+    {pre:"I",ans:"am",pre2:"from",free:"tu ciudad",post:"."},
+    {pre:"I",ans:"am",free:"tu nacionalidad",post:"."}];
+  const a6=lines.map(()=>null); const free6=lines.map(()=>"");
+  lines.forEach((ln,i)=>{ const r=el("div","ex-line"); r.append(ln.pre+" "); const s=mkSel(["am","is","are"],v=>a6[i]=v); s.setAttribute("aria-label","Verbo to be para tu línea "+(i+1)); r.appendChild(s);
+    if(ln.pre2) r.append(" "+ln.pre2); const fr=el("input","free"); fr.placeholder=ln.free; fr.setAttribute("aria-label",ln.free); fr.oninput=()=>free6[i]=fr.value; r.append(" "); r.appendChild(fr); r.append(" "+ln.post); P6.appendChild(r);
+    reveals.push(()=>markSel(s,a6[i]===ln.ans,ln.ans,`Aquí el verbo to be correcto es “${ln.ans}”.`)); });
+
+  /* P7 país/nacionalidad (4) */
+  const P7=part(c,"Parte 7 · ¿País o nacionalidad?","4 pts");
+  P7.appendChild(el("p","hint-mini","Tras <i>from</i> usamos el país (Colombia). Sin <i>from</i>, después del verbo to be, usamos la nacionalidad / gentilicio (Colombian)."));
+  const q7=[
+    {q:"Completa: <i>I am from ___.</i>",opts:[{t:"Colombia",ok:true},{t:"Colombian",ok:false}],why:"Después de <i>from</i> va el país: <i>Colombia</i>."},
+    {q:"Completa: <i>She is ___.</i> (su nacionalidad)",opts:[{t:"Mexican",ok:true},{t:"Mexico",ok:false}],why:"Sin <i>from</i>, va la nacionalidad: <i>Mexican</i>."},
+  ];
+  const a7=q7.map(()=>null); examMC(P7,q7,a7,reveals);
+
+  const fb=feedbackBox(c);
+  const submit=el("button","btn btn-primary","Calificar evaluación"); submit.type="button"; submit.style.marginTop="20px";
+  const navobj=nav(p,{back:11,next:13,nextLabel:S.exam.submitted?"Ver resultado →":"Resultado →",nextDisabled:!S.exam.submitted});
+  submit.onclick=()=>{
+    if(a1.some(x=>x==null)||a3.some(x=>x==null)||a5.some(x=>x==null)||a6.some(x=>x==null)||a7.some(x=>x==null)){ showFb(fb,false,"Responde todas las partes (1, 3, 5, 6 y 7) antes de calificar."); sfxBad(); return; }
+    let s1=0; q1.forEach((it,i)=>{ if(a1[i]===it.a) s1+=2; });
+    let s2=0; q2.forEach((e,i)=>{ if(a2[i]===e.a) s2+=2; });
+    let s3=0; q3.forEach((it,i)=>{ if(a3[i]) s3+=2; });
+    let s4=0; builds.forEach((bd,i)=>{ if(a4[i].join(" ")===bd.t.join(" ")) s4+=4; });
+    let s5=0; q5.forEach((it,i)=>{ if(a5[i]) s5+=2; });
+    let s6=0; lines.forEach((ln,i)=>{ if(a6[i]===ln.ans) s6+=2; });
+    let s7=0; q7.forEach((it,i)=>{ if(a7[i]) s7+=2; });
+    const total=s1+s2+s3+s4+s5+s6+s7;
+    const pres=lines.map((ln,i)=>{ const val=free6[i].trim()||("…"); return (ln.pre+" "+ln.ans+(ln.pre2?" "+ln.pre2:"")+" "+val+" "+ln.post).replace(/\s+\./,".").replace(/\s+/g," ").trim(); });
+    S.exam={p1:s1,p2:s2,p3:s3,p4:s4,p5:s5,p6:s6,p7:s7,submitted:true,lines:{pres}}; save();
+    reveals.forEach(fn=>fn());
+    showFb(fb,true,"Obtuviste <b>"+total+" / 50</b>. Revisa arriba la corrección y la explicación de cada ítem.");
+    sfxWin();
+    submit.textContent="Ver resultado →"; submit.onclick=()=>go(13);
+    navobj.f.disabled=false; navobj.f.textContent="Ver resultado →";
+    submit.scrollIntoView({behavior:"smooth",block:"center"});
+  };
+  c.appendChild(submit); p.appendChild(c);
+}
+function markSel(sel,ok,correct,why){ sel.disabled=true; sel.classList.add(ok?"okin":"badin");
+  if(!ok) sel.insertAdjacentHTML("afterend",`<span class="corr">✓ ${correct} · ${why||""}</span>`); }
+function part(parent,title,pts){ const d=el("div","exam-part",`<span class="ptag">${title} · ${pts}</span>`); parent.appendChild(d); return d; }
+function mkSel(opts,cb){ const s=el("select","dd"); s.appendChild(el("option",null,"—"));
+  opts.forEach(o=>{ const op=document.createElement("option"); op.value=o; op.textContent=o; s.appendChild(op); });
+  s.firstChild.value=""; s.onchange=()=>{ sfxClick(); cb(s.value||null); }; return s; }
+function examMC(parent,items,store,reveals){
+  items.forEach((it,i)=>{ const card=el("div","mc",`<div class="mc-q"><span>${it.q}</span></div>`);
+    const og=el("div","mc-opts"); og.setAttribute("role","group"); og.setAttribute("aria-label","Opciones"); const btns=[];
+    shuffle([...it.opts]).forEach(o=>{ const b=el("button","lopt",o.t); b.type="button"; b._ok=!!o.ok;
+      b.onclick=()=>{ if(card.dataset.lock) return; sfxClick(); og.querySelectorAll(".lopt").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); store[i]=!!o.ok; card._sel=b; };
+      btns.push(b); og.appendChild(b); });
+    card.appendChild(og);
+    const ifb=el("div","itemfb"); ifb.setAttribute("aria-live","polite"); card.appendChild(ifb);
+    parent.appendChild(card);
+    if(reveals) reveals.push(()=>{ card.dataset.lock="1";
+      btns.forEach(b=>{ b.onclick=null; if(b._ok) b.classList.add("sol"); });
+      if(card._sel&&!card._sel._ok) card._sel.classList.add("wrong");
+      const ok=card._sel&&card._sel._ok; ifb.className="itemfb "+(ok?"ok":"no"); ifb.innerHTML=ok?"✓ Correcto":("✕ "+(it.why||"La opción correcta está marcada.")); });
+  });
+}
+
+/* 13 — RESULTADOS */
+function s13(p){ const e=S.exam; const total=(e.p1||0)+(e.p2||0)+(e.p3||0)+(e.p4||0)+(e.p5||0)+(e.p6||0)+(e.p7||0);
+  const c=el("div","card"); c.style.textAlign="center"; const pct=Math.round(total/50*100);
+  c.innerHTML=`<p class="eyebrow">Resultado · Evaluación del verbo to be</p><h2 style="margin-bottom:4px">${S.name||"Estudiante"}</h2>
+    <div class="scorebig">${total}<span style="font-size:26px;color:var(--ink-soft)">/50</span></div>
+    <p class="lead" style="margin-top:6px">${pct}% · ${pct>=80?"¡Excelente dominio del verbo to be!":pct>=60?"Buen trabajo, sigue practicando.":"Repasa las tarjetas y reintenta las prácticas."}</p>`;
+  const bd=el("div","breakdown");
+  [["Parte 1 · Elegir am/is/are",e.p1,8],["Parte 2 · Corregir errores",e.p2,8],["Parte 3 · Transformar",e.p3,8],["Parte 4 · Ordenar oraciones",e.p4,8],["Parte 5 · Lectura",e.p5,6],["Parte 6 · Tu presentación",e.p6,8],["Parte 7 · País o nacionalidad",e.p7,4]]
+    .forEach(r=>{ bd.appendChild(el("div","brow",`<span>${r[0]}</span><span class="pts">${r[1]||0} / ${r[2]}</span>`)); });
+  c.appendChild(bd);
+  if(e.lines&&e.lines.pres){ const yl=el("div","yourlines"); yl.style.textAlign="left";
+    yl.innerHTML=`<b style="color:var(--ocean)">Tu presentación en inglés (para recordar):</b><ul style="margin:8px 0 0;padding-left:18px">`+
+      e.lines.pres.map(s=>`<li>${s}</li>`).join("")+`</ul>`; c.appendChild(yl); }
+  const dl=el("button","btn btn-primary","⬇ Descargar resumen (imagen)"); dl.type="button"; dl.onclick=()=>downloadSummary(total);
+  const retry=el("button","btn btn-ghost","Repasar prácticas"); retry.type="button"; retry.style.marginLeft="10px"; retry.onclick=()=>go(1);
+  const row=el("div"); row.style.marginTop="18px"; row.append(dl,retry); c.appendChild(row);
+  p.appendChild(c);
+  if(!s13.cel){ s13.cel=true; sfxWin(); stamp(pct>=60?"APROBADO":"REVISAR"); }
+}
+
+function downloadSummary(total){ sfxClick();
+  const e=S.exam; const lines=(e.lines&&e.lines.pres)||[];
+  const W=1000, H=720+lines.length*30, sc=2; const cv=document.createElement("canvas"); cv.width=W*sc; cv.height=H*sc;
+  const x=cv.getContext("2d"); x.scale(sc,sc);
+  x.fillStyle="#FFF9F0"; x.fillRect(0,0,W,H);
+  const g=x.createLinearGradient(0,0,W,0); g.addColorStop(0,"#0E5C63"); g.addColorStop(1,"#FF7A59");
+  x.fillStyle=g; x.fillRect(0,0,W,120);
+  x.fillStyle="#fff"; x.font="700 30px Georgia,serif"; x.fillText("Resultado · El verbo TO BE",40,55);
+  x.font="500 16px monospace"; x.fillText("English Basics A0 · Universidad del Magdalena — CREO",40,92);
+  x.fillStyle="#14323B"; x.font="700 22px Arial"; x.fillText("Estudiante:",40,175);
+  x.font="700 26px Arial"; x.fillText(S.name||"—",40,210);
+  x.font="700 16px Arial"; x.fillStyle="#4A6670"; x.fillText("Fecha: "+new Date().toLocaleString("es-CO"),40,242);
+  x.fillStyle="#E6F2F0"; rr(x,620,148,340,150,18); x.fill();
+  x.fillStyle="#0E5C63"; x.font="700 70px Georgia,serif"; x.textAlign="center"; x.fillText(total+" / 50",790,248); x.textAlign="left";
+  const rows=[["Parte 1 · am/is/are",e.p1,8],["Parte 2 · Corregir",e.p2,8],["Parte 3 · Transformar",e.p3,8],["Parte 4 · Ordenar",e.p4,8],["Parte 5 · Lectura",e.p5,6],["Parte 6 · Presentación",e.p6,8],["Parte 7 · País/nacionalidad",e.p7,4]];
+  let y=320; x.font="600 17px Arial";
+  rows.forEach(r=>{ x.fillStyle="#14323B"; x.fillText(r[0],40,y); x.fillStyle="#E85C3A"; x.textAlign="right"; x.fillText((r[1]||0)+" / "+r[2],760,y); x.textAlign="left"; y+=33; });
+  y+=14; x.fillStyle="#0E5C63"; x.font="700 19px Arial"; x.fillText("Tu presentación en inglés (para recordar):",40,y); y+=30;
+  x.font="600 17px Arial"; x.fillStyle="#14323B"; lines.forEach(s=>{ x.fillText("•  "+s,50,y); y+=28; });
+  y+=6; x.strokeStyle="#0E5C63"; x.lineWidth=3; rr(x,40,y,920,52,12); x.stroke();
+  const pct=Math.round(total/50*100);
+  x.fillStyle="#0E5C63"; x.font="700 18px Arial"; x.fillText((pct>=60?"✓ APROBADO":"REVISAR")+" · "+pct+"%   —   OVA verbo to be · CC BY-NC-SA 4.0",60,y+33);
+  cv.toBlob(b=>{ const a=document.createElement("a"); a.href=URL.createObjectURL(b);
+    a.download="Resumen_TO_BE_"+(S.name||"estudiante").replace(/\s+/g,"_")+".png"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),1500); });
+}
+function rr(x,a,b,w,h,r){ x.beginPath(); x.moveTo(a+r,b); x.arcTo(a+w,b,a+w,b+h,r); x.arcTo(a+w,b+h,a,b+h,r); x.arcTo(a,b+h,a,b,r); x.arcTo(a,b,a+w,b,r); x.closePath(); }
+
+/* ============================ drag + keyboard helper ============================ */
+function makeDraggable(tile,answerZone,homeZone,refresh,customDrop,onTap){
+  tile.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "||e.key==="Spacebar"){ e.preventDefault(); doTap(); } });
+  tile.addEventListener("pointerdown",e=>{ if(tile.classList.contains("placed")||tile.disabled) return; e.preventDefault();
+    let moved=false,ghost=null; const sx=e.clientX,sy=e.clientY; try{tile.setPointerCapture(e.pointerId);}catch(_){}
+    const move=ev=>{ const dx=ev.clientX-sx,dy=ev.clientY-sy;
+      if(!moved&&Math.hypot(dx,dy)>6){ moved=true; ghost=tile.cloneNode(true); ghost.className="drag-ghost"; document.body.appendChild(ghost); tile.classList.add("dragging"); }
+      if(moved&&ghost){ ghost.style.left=(ev.clientX-20)+"px"; ghost.style.top=(ev.clientY-18)+"px";
+        document.querySelectorAll(".bucket").forEach(b=>b.classList.remove("over"));
+        const t=document.elementFromPoint(ev.clientX,ev.clientY),bk=t&&t.closest?t.closest(".bucket"):null; if(bk) bk.classList.add("over"); } };
+    const up=ev=>{ try{tile.releasePointerCapture(e.pointerId);}catch(_){}
+      document.removeEventListener("pointermove",move); document.removeEventListener("pointerup",up);
+      document.querySelectorAll(".bucket").forEach(b=>b.classList.remove("over"));
+      if(ghost){ ghost.remove(); } tile.classList.remove("dragging");
+      const target=document.elementFromPoint(ev.clientX,ev.clientY);
+      if(!moved){ doTap(); return; }
+      if(customDrop){ customDrop(target?target.closest(".bucket"):null); return; }
+      const a=target?target.closest('[data-zone="answer"]'):null, h=target?target.closest('[data-zone="bank"]'):null;
+      if(a){ answerZone.appendChild(tile); tile.classList.add("in-answer"); }
+      else if(h){ homeZone.appendChild(tile); tile.classList.remove("in-answer"); }
+      if(refresh) refresh(); };
+    document.addEventListener("pointermove",move); document.addEventListener("pointerup",up);
+  });
+  function doTap(){ if(tile.disabled) return; sfxClick(); if(onTap){ onTap(); return; } if(customDrop) return;
+    if(tile.parentElement===homeZone){ answerZone.appendChild(tile); tile.classList.add("in-answer"); }
+    else { homeZone.appendChild(tile); tile.classList.remove("in-answer"); }
+    if(refresh) refresh(); }
+}
+
+/* ============================ boot ============================ */
+const st=document.getElementById("soundToggle");
+st.onclick=function(){ S.soundOn=!S.soundOn; save(); this.innerHTML=S.soundOn?"🔊 Sonido":"🔇 Silencio"; this.setAttribute("aria-pressed",S.soundOn?"false":"true"); if(S.soundOn){ ac(); sfxClick(); } else if(window.speechSynthesis) speechSynthesis.cancel(); };
+st.innerHTML=S.soundOn?"🔊 Sonido":"🔇 Silencio"; st.setAttribute("aria-label","Activar o silenciar el sonido");
+document.getElementById("reset").onclick=function(){ if(confirm("¿Reiniciar el OVA? Se borrará tu progreso y tu puntaje.")){ localStorage.removeItem(KEY); S=load(); go(0); } };
+window.addEventListener("pointerdown",()=>{ const c=ac(); if(c&&c.state==="suspended") c.resume(); },{once:true});
+render();
+</script>
+</body>
+</html>
